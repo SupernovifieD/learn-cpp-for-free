@@ -88,3 +88,6 @@
   - [6.3 Remainder and Exponentiation](ch06-operators/03-remainder-and-exponentiation.md)
   - [6.4 Increment/decrement operators, and side effects](ch06-operators/04-increment-decrement-operators-and-side-effects.md)
   - [6.5 The comma operator](ch06-operators/05-the-comma-operator.md)
+  - [6.6 The conditional operator](ch06-operators/06-the-conditional-operator.md)
+  - [6.7 Relational operators and floating point comparisons](ch06-operators/07-relational-operators-and-floating-point-comparisons.md)
+  - [6.8 Logical operators](ch06-operators/08-logical-operators.md)

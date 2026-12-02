@@ -1,0 +1,4 @@
+False AND result: false
+True OR result: true
+Right side checked: true
+Needed OR result: true

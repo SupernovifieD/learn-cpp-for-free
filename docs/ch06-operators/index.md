@@ -33,3 +33,6 @@ Notice that grouping comes first: every later result depends on which operands b
 - [6.3 Remainder and Exponentiation](03-remainder-and-exponentiation.md): integer cycles, negative remainders, powers, and why `^` is not exponentiation.
 - [6.4 Increment/decrement operators, and side effects](04-increment-decrement-operators-and-side-effects.md): when a changed value is stored and which value an expression receives.
 - [6.5 The comma operator](05-the-comma-operator.md): a sequenced pair of expressions, its result, and the precedence trap.
+- [6.6 The conditional operator](06-the-conditional-operator.md): one condition choosing one value for a larger expression.
+- [6.7 Relational operators and floating point comparisons](07-relational-operators-and-floating-point-comparisons.md): exact comparisons, rounding gaps, and tolerances that fit the scale.
+- [6.8 Logical operators](08-logical-operators.md): combining conditions and following the paths that short-circuit evaluation skips.
