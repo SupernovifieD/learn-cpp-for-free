@@ -96,3 +96,6 @@
   - [7.1 Compound statements (blocks)](ch07-scope-duration-and-linkage/01-compound-statements-blocks.md)
   - [7.2 User-defined namespaces and the scope resolution operator](ch07-scope-duration-and-linkage/02-user-defined-namespaces-and-the-scope-resolution-operator.md)
   - [7.3 Local variables](ch07-scope-duration-and-linkage/03-local-variables.md)
+  - [7.4 Introduction to global variables](ch07-scope-duration-and-linkage/04-introduction-to-global-variables.md)
+  - [7.5 Variable shadowing (name hiding)](ch07-scope-duration-and-linkage/05-variable-shadowing-name-hiding.md)
+  - [7.6 Internal linkage](ch07-scope-duration-and-linkage/06-internal-linkage.md)

@@ -32,3 +32,6 @@ Notice that the three branches never merge: a name can have a narrow scope and a
 - [7.1 Compound statements (blocks)](01-compound-statements-blocks.md): grouping statements and opening nested regions for names.
 - [7.2 User-defined namespaces and the scope resolution operator](02-user-defined-namespaces-and-the-scope-resolution-operator.md): organizing names and selecting the region that owns one.
 - [7.3 Local variables](03-local-variables.md): separating where a local name is visible from when its object exists.
+- [7.4 Introduction to global variables](04-introduction-to-global-variables.md): namespace scope, program-long storage, initialization, and the `g_` naming signal.
+- [7.5 Variable shadowing (name hiding)](05-variable-shadowing-name-hiding.md): how an inner declaration redirects lookup and why the strict flags reject it.
+- [7.6 Internal linkage](06-internal-linkage.md): keeping matching names private to separate translation units.
