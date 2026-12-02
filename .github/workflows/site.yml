@@ -118,16 +118,6 @@ jobs:
       - name: Run the UI tests
         run: make PY=python UI_WORKERS=4 test-ui
 
-      # When a UI test fails, the harness saves a screenshot of the failing page here.
-      - name: Upload screenshots of failing pages
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: failure-screenshots
-          path: artifacts/screenshots
-          retention-days: 7
-          if-no-files-found: ignore
-
       # Hand the built book to the deploy job. Only the default branch is published.
       - name: Upload the book for GitHub Pages
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

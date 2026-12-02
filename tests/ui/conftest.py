@@ -34,8 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 BOOK_DIR = REPO_ROOT / "book"
 CONFIG = tomllib.loads((REPO_ROOT / "book.toml").read_text())
 SITE_PATH = "/" + CONFIG["output"]["html"]["site-url"].strip("/") + "/"  # "/learn-cpp-for-free/"
-FAILURE_SHOTS = REPO_ROOT / "artifacts" / "screenshots" / "failures"
-
 # Viewport widths from the UI quality bar (height is always 800).
 WIDTHS = [320, 360, 375, 414, 768, 1024, 1280, 1440, 1920]
 SCHEMES = ["light", "dark"]
@@ -388,36 +386,6 @@ def pytest_terminal_summary(terminalreporter) -> None:
     for check, (seconds, count) in sorted(_TIME_BY_CHECK.items(), key=lambda item: -item[1][0]):
         terminalreporter.write_line(f"{seconds:8.1f} s  {int(count):5d} tests  {check}")
     terminalreporter.write_line(f"{total:8.1f} s  in total")
-
-
-# ------------------------------------------------------ failure evidence --
-
-
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item, call):
-    """When a browser test fails, save a screenshot of the page it was checking.
-
-    The picture goes to artifacts/screenshots/failures/ (CI uploads that folder when a run
-    fails). It is taken at the failing test's own width and color scheme. Taking it must never
-    hide the real failure, so any error while doing so is ignored.
-    """
-    outcome = yield
-    report = outcome.get_result()
-    if report.when != "call" or not report.failed:
-        return
-    tabs = item.funcargs.get("tabs")
-    params = getattr(getattr(item, "callspec", None), "params", {})
-    if tabs is None or "width" not in params or "scheme" not in params:
-        return
-    try:
-        tab = tabs(params["width"], params["scheme"])
-        if "path" in params:
-            tab.visit(params["path"], open_details=bool(_OPENED_ID.search(item.callspec.id)))
-        FAILURE_SHOTS.mkdir(parents=True, exist_ok=True)
-        name = re.sub(r"[^A-Za-z0-9_.-]+", "_", item.name)
-        tab.page.screenshot(path=str(FAILURE_SHOTS / f"{name}.png"), full_page=True)
-    except Exception:
-        pass
 
 
 # ---------------------------------------------------------------- fixtures --
