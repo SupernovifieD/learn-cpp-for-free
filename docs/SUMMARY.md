@@ -92,3 +92,7 @@
   - [6.7 Relational operators and floating point comparisons](ch06-operators/07-relational-operators-and-floating-point-comparisons.md)
   - [6.8 Logical operators](ch06-operators/08-logical-operators.md)
   - [6.x Chapter 6 summary and quiz](ch06-operators/x-summary-and-quiz.md)
+- [7. Scope, Duration, and Linkage](ch07-scope-duration-and-linkage/index.md)
+  - [7.1 Compound statements (blocks)](ch07-scope-duration-and-linkage/01-compound-statements-blocks.md)
+  - [7.2 User-defined namespaces and the scope resolution operator](ch07-scope-duration-and-linkage/02-user-defined-namespaces-and-the-scope-resolution-operator.md)
+  - [7.3 Local variables](ch07-scope-duration-and-linkage/03-local-variables.md)
