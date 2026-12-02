@@ -91,3 +91,4 @@
   - [6.6 The conditional operator](ch06-operators/06-the-conditional-operator.md)
   - [6.7 Relational operators and floating point comparisons](ch06-operators/07-relational-operators-and-floating-point-comparisons.md)
   - [6.8 Logical operators](ch06-operators/08-logical-operators.md)
+  - [6.x Chapter 6 summary and quiz](ch06-operators/x-summary-and-quiz.md)

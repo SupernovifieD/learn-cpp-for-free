@@ -36,3 +36,4 @@ Notice that grouping comes first: every later result depends on which operands b
 - [6.6 The conditional operator](06-the-conditional-operator.md): one condition choosing one value for a larger expression.
 - [6.7 Relational operators and floating point comparisons](07-relational-operators-and-floating-point-comparisons.md): exact comparisons, rounding gaps, and tolerances that fit the scale.
 - [6.8 Logical operators](08-logical-operators.md): combining conditions and following the paths that short-circuit evaluation skips.
+- [6.x Chapter 6 summary and quiz](x-summary-and-quiz.md): reconnect the chapter's pictures, then solve visual and programming questions.
