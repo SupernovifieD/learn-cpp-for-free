@@ -9,7 +9,7 @@ int main()
 
     if (signedIn)
         if (isEditor)
-            std::cout << "Editing tools\n";
+            std::cout << "Edit tools\n";
         else
-            std::cout << "Please sign in\n";
+            std::cout << "Sign in\n";
 }

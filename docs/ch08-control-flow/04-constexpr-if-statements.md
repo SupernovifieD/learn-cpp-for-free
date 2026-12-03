@@ -12,9 +12,9 @@ This path separates those two stages.
 flowchart TD
     accTitle: A constexpr if removes one branch before runtime
     accDescr: During compilation, a constant condition chooses one substatement and discards the other. The executable later contains only the chosen route.
-    source[Two source branches] --> compile{Constant condition?}
-    compile -->|true| keepTrue[Keep true branch]
-    compile -->|false| keepFalse[Keep false branch]
+    source[Two branches] --> compile{Condition?}
+    compile -->|true| keepTrue[Keep true]
+    compile -->|false| keepFalse[Keep false]
     keepTrue --> runtime[Runtime path]
     keepFalse --> runtime
 ```

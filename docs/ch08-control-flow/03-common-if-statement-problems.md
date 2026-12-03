@@ -13,9 +13,9 @@ flowchart TD
     accTitle: The route suggested by misleading indentation
     accDescr: A signed-in user reaches the editor check. A user who is not signed in reaches the sign-in message, as though else belonged to the outer decision.
     signed{Signed in?} -->|yes| editor{Editor?}
-    editor -->|yes| tools[Editing tools]
+    editor -->|yes| tools[Edit tools]
     editor -->|no| finish[Finish]
-    signed -->|no| prompt[Please sign in]
+    signed -->|no| prompt[Sign in]
     prompt --> finish
     tools --> finish
 ```
@@ -30,13 +30,13 @@ flowchart TD
     accDescr: A user who is not signed in skips the whole nested if. A signed-in non-editor follows the inner else and receives the sign-in message.
     signed{Signed in?} -->|no| finish[Finish]
     signed -->|yes| editor{Editor?}
-    editor -->|yes| tools[Editing tools]
-    editor -->|no| prompt[Please sign in]
+    editor -->|yes| tools[Edit tools]
+    editor -->|no| prompt[Sign in]
     tools --> finish
     prompt --> finish
 ```
 
-Notice the surprising route: a signed-in non-editor prints `Please sign in`, while someone not signed in prints nothing. The strict warning flags reject this ambiguous spelling so the program never reaches runtime.
+Notice the surprising route: a signed-in non-editor prints `Sign in`, while someone not signed in prints nothing. The strict warning flags reject this ambiguous spelling so the program never reaches runtime.
 
 ```cpp title="dangling-else.fail.cpp"
 {{#include ../../examples/ch08/03-dangling-else.fail.cpp}}
