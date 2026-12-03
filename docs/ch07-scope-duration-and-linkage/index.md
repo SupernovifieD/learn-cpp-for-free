@@ -32,3 +32,6 @@ The arrows order the questions rather than making one answer cause another: a na
 - [7.4 Introduction to global variables](04-introduction-to-global-variables.md): namespace scope, program-long storage, initialization, and the `g_` naming signal.
 - [7.5 Variable shadowing (name hiding)](05-variable-shadowing-name-hiding.md): how an inner declaration redirects lookup and why the strict flags reject it.
 - [7.6 Internal linkage](06-internal-linkage.md): keeping matching names private to separate translation units.
+- [7.7 External linkage and variable forward declarations](07-external-linkage-and-variable-forward-declarations.md): sharing one definition through declarations in several files.
+- [7.8 Why (non-const) global variables are evil](08-why-non-const-global-variables-are-evil.md): hidden mutation, startup dependencies, and narrower alternatives.
+- [7.9 Inline functions and variables](09-inline-functions-and-variables.md): placing one legal shared definition in a header.

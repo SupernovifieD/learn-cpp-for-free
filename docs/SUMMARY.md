@@ -99,3 +99,6 @@
   - [7.4 Introduction to global variables](ch07-scope-duration-and-linkage/04-introduction-to-global-variables.md)
   - [7.5 Variable shadowing (name hiding)](ch07-scope-duration-and-linkage/05-variable-shadowing-name-hiding.md)
   - [7.6 Internal linkage](ch07-scope-duration-and-linkage/06-internal-linkage.md)
+  - [7.7 External linkage and variable forward declarations](ch07-scope-duration-and-linkage/07-external-linkage-and-variable-forward-declarations.md)
+  - [7.8 Why (non-const) global variables are evil](ch07-scope-duration-and-linkage/08-why-non-const-global-variables-are-evil.md)
+  - [7.9 Inline functions and variables](ch07-scope-duration-and-linkage/09-inline-functions-and-variables.md)
