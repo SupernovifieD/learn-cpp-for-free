@@ -39,3 +39,6 @@ The arrows give the chapter's reading order; a real program can combine these pa
 - [8.10 For statements](10-for-statements.md): keeping a counted loop's start, test, and step together.
 - [8.11 Break and continue](11-break-and-continue.md): leaving a loop or skipping the rest of one pass without losing the next destination.
 - [8.12 Halts (exiting your program early)](12-halts-exiting-your-program-early.md): distinguishing normal cleanup and status reporting from an abnormal stop.
+- [8.13 Introduction to random number generation](13-introduction-to-random-number-generation.md): treating a pseudo-random generator as a deterministic state machine selected by a seed.
+- [8.14 Generating random numbers using Mersenne Twister](14-generating-random-numbers-using-mersenne-twister.md): separating seed material, a standard engine, and an integer distribution.
+- [8.15 Global random numbers (Random.h)](15-global-random-numbers-random-h.md): sharing one continuing inline engine across a multi-file program.

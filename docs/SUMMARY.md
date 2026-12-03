@@ -121,3 +121,6 @@
   - [8.10 For statements](ch08-control-flow/10-for-statements.md)
   - [8.11 Break and continue](ch08-control-flow/11-break-and-continue.md)
   - [8.12 Halts (exiting your program early)](ch08-control-flow/12-halts-exiting-your-program-early.md)
+  - [8.13 Introduction to random number generation](ch08-control-flow/13-introduction-to-random-number-generation.md)
+  - [8.14 Generating random numbers using Mersenne Twister](ch08-control-flow/14-generating-random-numbers-using-mersenne-twister.md)
+  - [8.15 Global random numbers (Random.h)](ch08-control-flow/15-global-random-numbers-random-h.md)
