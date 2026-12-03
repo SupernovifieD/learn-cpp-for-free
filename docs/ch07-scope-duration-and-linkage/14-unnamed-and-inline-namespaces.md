@@ -6,28 +6,35 @@ Some declarations should be private to one translation unit, while another group
 
 An **unnamed namespace** has no source-code name to qualify from another file. The implementation treats it as a uniquely named namespace for that translation unit, and names declared inside it have internal linkage.
 
-This nested-box diagram places a separate unnamed region inside each source file.
+The first nested-box diagram places one private region inside `first.cpp`.
 
 ```mermaid
 flowchart TD
-    accTitle: Two source files have different unnamed namespace regions
-    accDescr: First.cpp contains an unnamed region with localCode returning 11. Second.cpp contains a different unnamed region with a same-spelled localCode returning 22.
-    subgraph program["program"]
-        direction TB
-        subgraph first["first.cpp"]
-            subgraph hiddenFirst["unnamed"]
-                one[localCode 11]
-            end
-        end
-        subgraph second["second.cpp"]
-            subgraph hiddenSecond["unnamed"]
-                two[localCode 22]
-            end
+    accTitle: First.cpp owns one unnamed namespace region
+    accDescr: First.cpp contains an unnamed namespace with localCode returning 11.
+    subgraph first["first.cpp"]
+        subgraph hiddenFirst["unnamed"]
+            one[localCode 11]
         end
     end
 ```
 
-Notice that the boxes do not join: the identical `localCode` spellings denote different functions.
+The inner box belongs only to the surrounding `first.cpp` translation unit.
+
+The second nested-box diagram gives `second.cpp` its own private region.
+
+```mermaid
+flowchart TD
+    accTitle: Second.cpp owns a different unnamed namespace region
+    accDescr: Second.cpp contains a separate unnamed namespace with a same-spelled localCode returning 22.
+    subgraph second["second.cpp"]
+        subgraph hiddenSecond["unnamed"]
+            two[localCode 22]
+        end
+    end
+```
+
+Notice that the two diagrams never share a box: the identical `localCode` spellings denote different functions.
 
 The syntax omits a namespace identifier:
 
