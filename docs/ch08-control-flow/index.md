@@ -34,3 +34,6 @@ The arrows give the chapter's reading order; a real program can combine these pa
 - [8.5 Switch statement basics](05-switch-statement-basics.md): dispatching one integral value to an exact constant label.
 - [8.6 Switch fallthrough and scoping](06-switch-fallthrough-and-scoping.md): stopping, sharing, or deliberately continuing a case route.
 - [8.7 Goto statements](07-goto-statements.md): reading an unrestricted local jump and preferring structured paths.
+- [8.8 Introduction to loops and while statements](08-introduction-to-loops-and-while-statements.md): following a tested return edge through counted, nested, and sentinel-driven repetition.
+- [8.9 Do while statements](09-do-while-statements.md): moving the condition below a body that must run once.
+- [8.10 For statements](10-for-statements.md): keeping a counted loop's start, test, and step together.

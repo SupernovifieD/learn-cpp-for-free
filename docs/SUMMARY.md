@@ -116,3 +116,6 @@
   - [8.5 Switch statement basics](ch08-control-flow/05-switch-statement-basics.md)
   - [8.6 Switch fallthrough and scoping](ch08-control-flow/06-switch-fallthrough-and-scoping.md)
   - [8.7 Goto statements](ch08-control-flow/07-goto-statements.md)
+  - [8.8 Introduction to loops and while statements](ch08-control-flow/08-introduction-to-loops-and-while-statements.md)
+  - [8.9 Do while statements](ch08-control-flow/09-do-while-statements.md)
+  - [8.10 For statements](ch08-control-flow/10-for-statements.md)
