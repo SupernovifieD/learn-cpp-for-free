@@ -102,3 +102,6 @@
   - [7.7 External linkage and variable forward declarations](ch07-scope-duration-and-linkage/07-external-linkage-and-variable-forward-declarations.md)
   - [7.8 Why (non-const) global variables are evil](ch07-scope-duration-and-linkage/08-why-non-const-global-variables-are-evil.md)
   - [7.9 Inline functions and variables](ch07-scope-duration-and-linkage/09-inline-functions-and-variables.md)
+  - [7.10 Sharing global constants across multiple files (using inline variables)](ch07-scope-duration-and-linkage/10-sharing-global-constants-across-multiple-files-using-inline-variables.md)
+  - [7.11 Static local variables](ch07-scope-duration-and-linkage/11-static-local-variables.md)
+  - [7.12 Scope, duration, and linkage summary](ch07-scope-duration-and-linkage/12-scope-duration-and-linkage-summary.md)

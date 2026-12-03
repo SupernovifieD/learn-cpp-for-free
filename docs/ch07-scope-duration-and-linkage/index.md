@@ -35,3 +35,6 @@ The arrows order the questions rather than making one answer cause another: a na
 - [7.7 External linkage and variable forward declarations](07-external-linkage-and-variable-forward-declarations.md): sharing one definition through declarations in several files.
 - [7.8 Why (non-const) global variables are evil](08-why-non-const-global-variables-are-evil.md): hidden mutation, startup dependencies, and narrower alternatives.
 - [7.9 Inline functions and variables](09-inline-functions-and-variables.md): placing one legal shared definition in a header.
+- [7.10 Sharing global constants across multiple files (using inline variables)](10-sharing-global-constants-across-multiple-files-using-inline-variables.md): one shared compile-time constant from a guarded header.
+- [7.11 Static local variables](11-static-local-variables.md): block-scoped state that persists across function calls.
+- [7.12 Scope, duration, and linkage summary](12-scope-duration-and-linkage-summary.md): classify each declaration along three independent axes.
