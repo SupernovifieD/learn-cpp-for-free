@@ -119,3 +119,5 @@
   - [8.8 Introduction to loops and while statements](ch08-control-flow/08-introduction-to-loops-and-while-statements.md)
   - [8.9 Do while statements](ch08-control-flow/09-do-while-statements.md)
   - [8.10 For statements](ch08-control-flow/10-for-statements.md)
+  - [8.11 Break and continue](ch08-control-flow/11-break-and-continue.md)
+  - [8.12 Halts (exiting your program early)](ch08-control-flow/12-halts-exiting-your-program-early.md)

@@ -37,3 +37,5 @@ The arrows give the chapter's reading order; a real program can combine these pa
 - [8.8 Introduction to loops and while statements](08-introduction-to-loops-and-while-statements.md): following a tested return edge through counted, nested, and sentinel-driven repetition.
 - [8.9 Do while statements](09-do-while-statements.md): moving the condition below a body that must run once.
 - [8.10 For statements](10-for-statements.md): keeping a counted loop's start, test, and step together.
+- [8.11 Break and continue](11-break-and-continue.md): leaving a loop or skipping the rest of one pass without losing the next destination.
+- [8.12 Halts (exiting your program early)](12-halts-exiting-your-program-early.md): distinguishing normal cleanup and status reporting from an abnormal stop.
