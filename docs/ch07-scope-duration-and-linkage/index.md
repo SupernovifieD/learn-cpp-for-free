@@ -40,3 +40,4 @@ The arrows order the questions rather than making one answer cause another: a na
 - [7.12 Scope, duration, and linkage summary](12-scope-duration-and-linkage-summary.md): classify each declaration along three independent axes.
 - [7.13 Using declarations and using directives](13-using-declarations-and-using-directives.md): shorten selected names without losing control of lookup.
 - [7.14 Unnamed and inline namespaces](14-unnamed-and-inline-namespaces.md): file-private regions and an explicit default namespace version.
+- [7.x Chapter 7 summary and quiz](x-summary-and-quiz.md): review the three classification axes and apply them in four checked programs.

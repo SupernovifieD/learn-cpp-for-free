@@ -107,3 +107,4 @@
   - [7.12 Scope, duration, and linkage summary](ch07-scope-duration-and-linkage/12-scope-duration-and-linkage-summary.md)
   - [7.13 Using declarations and using directives](ch07-scope-duration-and-linkage/13-using-declarations-and-using-directives.md)
   - [7.14 Unnamed and inline namespaces](ch07-scope-duration-and-linkage/14-unnamed-and-inline-namespaces.md)
+  - [7.x Chapter 7 summary and quiz](ch07-scope-duration-and-linkage/x-summary-and-quiz.md)
