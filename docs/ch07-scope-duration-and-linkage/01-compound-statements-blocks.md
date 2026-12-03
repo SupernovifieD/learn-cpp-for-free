@@ -11,13 +11,13 @@ This nested-box diagram places an `if` block inside `printPrice`'s function body
 ```mermaid
 flowchart TD
     accTitle: A function block containing an if block
-    accDescr: The printPrice function body contains age and price. Its nested if block also contains discount, which is not part of the surrounding function region.
-    subgraph functionBlock["printPrice body"]
-        age[age parameter]
-        price[price local]
-        subgraph ifBlock["if block"]
-            discount[discount local]
+    accDescr: The printPrice function body contains price. Its nested if block contains discount, which is not part of the surrounding function region.
+    subgraph functionBlock["function"]
+        price[price]
+        subgraph ifBlock["if"]
+            discount[discount]
         end
+        price -->|visible| discount
     end
 ```
 
@@ -55,20 +55,16 @@ A block also controls object lifetime for ordinary local variables. When executi
 
 Blocks can nest without a small fixed language limit, but human attention has one. Several decisions inside one another force a reader to remember every surrounding condition while examining the innermost statement.
 
-This path compares deep nesting with a flatter route that finishes a rejected case early.
+This layout compares deep nesting with a flatter route that finishes a rejected case early.
 
 ```mermaid
-flowchart TD
-    accTitle: Deep decisions compared with an early result
-    accDescr: The deep route passes three nested checks before doing the work. The flatter route rejects a failed check early, then continues to the work.
-    deepA{check A} -->|true| deepB{check B}
-    deepB -->|true| deepC{check C}
-    deepC -->|true| workA[Do the work]
-    flatA{valid input?} -->|false| finish[Finish early]
-    flatA -->|true| workB[Do the work]
+block-beta
+    columns 2
+    deep["Three nested<br/>checks"]
+    flat["Early result<br/>then work"]
 ```
 
-Notice that the flatter route reaches its main work after one remembered condition. Splitting a well-named part into a function can flatten code further, as lesson 2.6 demonstrated.
+Notice that the flatter shape reaches its main work after fewer remembered conditions. Splitting a well-named part into a function can flatten code further, as lesson 2.6 demonstrated.
 
 Blocks should reflect the program's decisions rather than serve as decoration. An extra block can intentionally shorten a local name's scope, but unexplained braces make the region map harder to read.
 

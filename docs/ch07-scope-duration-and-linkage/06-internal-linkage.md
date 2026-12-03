@@ -13,15 +13,15 @@ This nested-box diagram gives each translation unit its own `g_fileCode` and `pr
 ```mermaid
 flowchart TD
     accTitle: Two translation units keep matching internal names separate
-    accDescr: First.cpp contains private g_fileCode 11 and printCode. Second.cpp contains different private entities with the same names and value 22. Neither internal name crosses the file boundary.
-    subgraph first["first.cpp unit"]
-        firstCode[g_fileCode = 11]
-        firstPrint[private printCode]
+    accDescr: First.cpp contains private code 11 and a print helper. Second.cpp contains different private entities with code 22 and the same short helper name.
+    subgraph first["first.cpp"]
+        firstCode[11]
+        firstPrint[print]
         firstCode --> firstPrint
     end
-    subgraph second["second.cpp unit"]
-        secondCode[g_fileCode = 22]
-        secondPrint[private printCode]
+    subgraph second["second.cpp"]
+        secondCode[22]
+        secondPrint[print]
         secondCode --> secondPrint
     end
 ```

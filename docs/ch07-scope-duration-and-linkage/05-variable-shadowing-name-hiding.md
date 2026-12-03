@@ -6,27 +6,22 @@ Nested regions let an inner declaration reuse a spelling that already exists out
 
 **Variable shadowing**, also called **name hiding**, occurs when a declaration in an inner scope hides a declaration with the same name in an outer scope. Uses inside the inner region find the nearer declaration; uses after that region closes find the outer one again.
 
-This nested-box diagram connects each use of `score` to the declaration it denotes.
+This nested-box diagram places the two `score` declarations in their respective regions.
 
 ```mermaid
 flowchart TD
-    accTitle: Inner and outer uses find different score declarations
-    accDescr: The function block declares outer score and uses it. A nested block declares another score and its use points to that inner declaration. After the nested block, a use points to the outer declaration again.
-    subgraph functionBlock["function block"]
+    accTitle: Inner and outer score declarations occupy nested regions
+    accDescr: The function declares outer score. A nested block declares inner score, which hides the outer declaration within that block.
+    subgraph functionBlock["function"]
         outerDecl[outer score]
-        outerUse[first use]
-        subgraph innerBlock["nested block"]
+        subgraph innerBlock["block"]
             innerDecl[inner score]
-            innerUse[inner use]
         end
-        laterUse[later use]
+        outerDecl -->|hidden by| innerDecl
     end
-    outerDecl --> outerUse
-    innerDecl --> innerUse
-    outerDecl --> laterUse
 ```
 
-Notice that the inner use has no arrow to the outer declaration even though the outer object's lifetime continues.
+Notice that the inner declaration occupies the smaller box even though the outer object's lifetime continues.
 
 Shadowing changes name lookup, not object lifetime. Both local objects may exist while execution is in the nested block, but only the inner one is found by the unqualified spelling `score` there.
 
@@ -42,10 +37,10 @@ This path shows the stopping point for a use inside the nested block.
 flowchart TD
     accTitle: Name lookup stops when the inner score is found
     accDescr: A use of score checks the current block. Finding inner score ends the search, so the outer score is hidden.
-    use[Use score] --> current{Current block?}
-    current -->|match found| inner[Select inner score]
-    current -->|no match| outer[Check outer block]
-    inner --> stop[Stop lookup]
+    use[Use score] --> current{Local match?}
+    current -->|yes| inner[inner score]
+    current -->|no| outer[outer block]
+    inner --> stop[Stop]
 ```
 
 The outer route is followed only when the current block has no matching declaration.

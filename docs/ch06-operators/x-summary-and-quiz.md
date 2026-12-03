@@ -2,20 +2,20 @@
 
 Operators are easier to reason about when you first draw their structure and paths. Precedence builds an expression tree, types determine its arithmetic, side effects change stored state, and comparisons feed choices or logical conditions. The pictures in this review reconnect those ideas before you solve the programming tasks.
 
-This concept map shows the chapter's ideas flowing from grouping to decisions.
+This concept map follows the chapter's path from grouping to decisions.
 
 ```mermaid
 flowchart TD
     accTitle: Chapter 6 connects expression structure to decisions
-    accDescr: Grouping shapes calculations. Calculations may change state or make comparisons, and comparisons lead to choices and combined conditions.
-    grouping[Group expression] --> calculate[Calculate values]
-    calculate --> state[Change state]
-    calculate --> compare[Compare values]
-    compare --> choose[Choose a value]
-    compare --> combine[Combine conditions]
+    accDescr: The chapter moves from grouping through calculated values and side effects to comparisons, value choices, and combined conditions.
+    grouping[Grouping] --> calculate[Values]
+    calculate --> state[Side effects]
+    state --> compare[Comparisons]
+    compare --> choose[Value choice]
+    choose --> combine[Conditions]
 ```
 
-Notice that no later step can repair a wrongly understood tree; grouping remains the starting point.
+Notice that this is a learning path: grouping remains the starting point for reading every later expression.
 
 ## Chapter summary
 
@@ -70,7 +70,7 @@ The checked program behind this chart prints remainders for both negative and po
 
 The line chart shows each printed value of `n % 3`.
 
-{{#chart line ../../examples/ch06/03-remainder-chart.out x="n" y="n % 3" caption="Remainders when integers are divided by 3"}}
+{{#chart line ../../examples/ch06/03-remainder-chart.out x="n" y="n % 3" caption="Remainders modulo 3"}}
 
 Notice that negative inputs produce zero or a negative remainder. What are `-4 % 3` and `4 % 3`, and why do their signs differ?
 

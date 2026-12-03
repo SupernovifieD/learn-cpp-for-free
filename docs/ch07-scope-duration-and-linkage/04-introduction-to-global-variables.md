@@ -11,24 +11,18 @@ This lifetime diagram contrasts one global object with automatic locals created 
 ```mermaid
 sequenceDiagram
     accTitle: A global object outlives locals from two calls
-    accDescr: The program creates the global visitor count before main. Each recordVisit call creates and destroys its own locals, while the global survives until program termination.
-    participant Program
+    accDescr: The program creates the global visitor count before main. Each call creates and destroys a local, while the global survives until program termination.
+    participant Run
     participant Global
-    participant Function
-    participant Local
-    Program->>+Global: create before main
-    Program->>+Function: first call
-    Function->>+Local: create
-    Local-->>-Function: destroy
-    Function-->>-Program: return
-    Program->>+Function: second call
-    Function->>+Local: create again
-    Local-->>-Function: destroy again
-    Function-->>-Program: return
-    Global-->>-Program: destroy at termination
+    Run->>+Global: create
+    Run->>+Run: first local
+    Run-->>-Run: destroy
+    Run->>+Run: second local
+    Run-->>-Run: destroy
+    Global-->>-Run: terminate
 ```
 
-Notice that the global has one uninterrupted activation while the local has two separate activations.
+Notice that the global has one uninterrupted activation while the two short activations on `Run` represent separate local objects.
 
 Variables that belong to namespace scope and are not `thread_local` have static storage duration. Their storage lasts for the program's duration, whether their names have internal or external linkage; later lessons separate those linkage choices.
 
@@ -44,18 +38,14 @@ flowchart TD
     accDescr: The file region contains g_visitorCount, recordVisit, and main. Each function has its own nested block, and both later functions can find the global declaration.
     subgraph file["source-file region"]
         global[g_visitorCount]
-        subgraph record["recordVisit body"]
-            update[update global]
-        end
-        subgraph mainBlock["main body"]
-            read[read global]
-        end
+        update[recordVisit use]
+        read[main use]
     end
     global --> update
-    global --> read
+    update --> read
 ```
 
-The arrows cross function boxes because both uses find the same namespace-scope name; locals declared inside either function would stay inside that function's box.
+The vertical path keeps both later uses inside the source-file region; locals declared inside either function would stay inside that function's own nested block.
 
 This book prefixes every global variable and global constant with `g_`, followed by camelCase. The prefix makes broad state visible at each use: `g_visitorCount` cannot be mistaken for an ordinary local named `visitorCount`.
 

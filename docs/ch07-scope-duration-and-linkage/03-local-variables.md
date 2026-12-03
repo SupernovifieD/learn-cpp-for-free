@@ -11,21 +11,17 @@ This nested-box diagram maps the names in `printAdjustedTotal`.
 ```mermaid
 flowchart TD
     accTitle: Parameter and local names in a function region
-    accDescr: The printAdjustedTotal function contains the startingTotal parameter. The function body contains adjustment and localTotal, and all three are visible at the output statement after their declarations.
-    subgraph functionRegion["function definition"]
-        parameter[startingTotal]
-        subgraph body["function body"]
-            adjustment[adjustment]
-            total[localTotal]
-            output[output statement]
+    accDescr: The printAdjustedTotal function contains the startingTotal parameter. Its nested function body contains the localTotal variable, which can use the enclosing parameter.
+    subgraph functionRegion["function"]
+        parameter["starting<br/>Total"]
+        subgraph body["body"]
+            total["local<br/>Total"]
         end
     end
-    parameter --> output
-    adjustment --> output
-    total --> output
+    parameter --> total
 ```
 
-Notice that every arrow ends inside the function; none of these names can be used from `main`.
+Notice that the arrow stays inside the function; neither name can be used from `main`.
 
 Declare a local close to its first use and in the smallest block that needs it. A smaller region leaves fewer statements in which the name can be changed or confused with another idea.
 
@@ -42,16 +38,11 @@ sequenceDiagram
     accTitle: An automatic local is created again for each call
     accDescr: Main calls printAdjustedTotal twice. Each call creates its own localTotal object and destroys that object before returning.
     participant Main
-    participant Function
-    participant localTotal
-    Main->>+Function: first call
-    Function->>+localTotal: create 7
-    localTotal-->>-Function: destroy
-    Function-->>-Main: return
-    Main->>+Function: second call
-    Function->>+localTotal: create 7 again
-    localTotal-->>-Function: destroy
-    Function-->>-Main: return
+    participant Local
+    Main->>+Local: create 7
+    Local-->>-Main: destroy
+    Main->>+Local: create 7
+    Local-->>-Main: destroy
 ```
 
 The two activation bars are separate, so the second call does not revive or reuse the first call's value as the same object.
@@ -98,12 +89,12 @@ Notice that the scope and duration entries describe different boundaries even wh
 <details>
 <summary>Check your understanding</summary>
 
-**Question 1.** In the nested-box diagram, which names can the output statement use?
+**Question 1.** In the nested-box diagram, can `localTotal` use `startingTotal` in its initializer?
 
 <details>
 <summary>Answer</summary>
 
-It can use `startingTotal`, `adjustment`, and `localTotal`. All three declarations enclose the output statement and appear before it.
+Yes. The parameter's region encloses the function body, so the local initializer can use `startingTotal`.
 
 </details>
 

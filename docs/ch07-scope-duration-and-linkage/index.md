@@ -2,21 +2,18 @@
 
 A name in C++ carries several independent rules. One rule decides where the name can be written, another decides when its object exists, and a third decides whether matching declarations in different source files denote the same entity. Treating all three as “scope” makes multi-file programs mysterious, so this chapter gives each question its own picture and vocabulary.
 
-This concept map separates the three questions before later lessons combine them.
+This concept map asks the three questions one at a time before later lessons combine their answers.
 
 ```mermaid
 flowchart TD
     accTitle: Three independent questions about a name
-    accDescr: A declaration leads to scope, duration, and linkage. Scope asks where the name is visible, duration asks when its object exists, and linkage asks which files share the entity.
-    declaration[One declaration] --> scope[Scope]
-    declaration --> duration[Duration]
-    declaration --> linkage[Linkage]
-    scope --> where[Where visible?]
-    duration --> when[When alive?]
-    linkage --> files[Which files share?]
+    accDescr: For one declaration, first ask where the name is visible, then when its object exists, then which files can share the entity.
+    declaration[One declaration] --> scope[Where visible?]
+    scope --> duration[When alive?]
+    duration --> linkage[Which files share?]
 ```
 
-Notice that the three branches never merge: a name can have a narrow scope and a long duration, or a broad scope and no cross-file identity.
+The arrows order the questions rather than making one answer cause another: a name can have a narrow scope and a long duration, or a broad scope and no cross-file identity.
 
 ## What you will be able to do after this chapter
 
