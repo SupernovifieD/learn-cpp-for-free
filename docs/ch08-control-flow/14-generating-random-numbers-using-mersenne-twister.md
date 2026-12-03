@@ -96,7 +96,7 @@ One actual run produced this console view; future valid runs need not repeat it.
 
 This chart turns the same checked example run into die-face frequencies for 600 rolls.
 
-{{#chart bar ../../examples/ch08/14-die-counts.example x="Face" y="Rolls" caption="Die frequencies"}}
+{{#chart bar ../../examples/ch08/14-die-counts.example x="Face" y="Rolls" caption="Die rolls"}}
 
 Every bar is near 100, the expected long-run average of 600 divided among six equally likely faces, but no rule requires a finite run to have six equal counts. The program's `.match` companion accepts only six labeled rows and a count from 0 through 600 on each row; it does not pretend the varying counts are fixed output.
 

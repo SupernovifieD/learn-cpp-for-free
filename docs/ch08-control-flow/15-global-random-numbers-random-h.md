@@ -13,13 +13,13 @@ flowchart TD
     accTitle: Two source files share one inline random engine from Random.h
     accDescr: Main.cpp and badge.cpp each request a roll from the between function in Random.h, and that function advances the same inline global engine.
     subgraph main["main.cpp"]
-        mainCall[Request roll]
+        mainCall[Call]
     end
     subgraph badge["badge.cpp"]
-        badgeCall[Request roll]
+        badgeCall[Call]
     end
     subgraph header["Random.h"]
-        between[between function] --> engine[One g_engine]
+        between[between] --> engine[g_engine]
     end
     mainCall --> between
     badgeCall --> between
