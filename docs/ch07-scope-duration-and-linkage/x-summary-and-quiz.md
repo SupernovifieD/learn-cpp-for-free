@@ -2,21 +2,19 @@
 
 A declaration answers three questions that are often blurred together: where its name can be found, when its object exists, and whether declarations in different translation units denote the same entity. This review keeps those axes separate while connecting blocks, namespaces, storage duration, and linkage. The pictures come first so you can reason about each program before reading its declarations.
 
-This concept map shows the three questions meeting in one design decision.
+This concept map asks the three questions in a reading order before one design decision.
 
 ```mermaid
 flowchart TD
-    accTitle: Three independent properties guide where a declaration belongs
-    accDescr: Scope answers where a name is visible, duration answers when its object exists, and linkage answers whether other translation units share the entity.
+    accTitle: Three independent questions guide where a declaration belongs
+    accDescr: Ask where a name is visible, when its object exists, and whether other translation units share the entity, then choose the declaration's home.
     declaration[Choose a declaration] --> scope[Where visible?]
-    declaration --> duration[When alive?]
-    scope --> placement[Choose its home]
-    duration --> placement
-    declaration --> linkage[Which files share?]
-    linkage --> placement
+    scope --> duration[When alive?]
+    duration --> linkage[Which files share?]
+    linkage --> placement[Choose its home]
 ```
 
-Notice that no arrow runs from scope to duration or linkage: each property needs its own answer.
+The arrows give a reading order rather than causes: each question still needs an independent answer.
 
 ## Chapter summary
 
@@ -41,10 +39,10 @@ The diagram follows a local static variable through the chapter's three question
 ```mermaid
 flowchart TD
     accTitle: Classification of a static local variable
-    accDescr: A static local name has block scope, its object has static storage duration, and the name has no linkage.
+    accDescr: Reading down the three independent properties, a static local name has block scope, its object has static storage duration, and the name has no linkage.
     item[static local] --> where[Block scope]
-    item --> when[Static duration]
-    item --> sharing[No linkage]
+    where --> when[Static duration]
+    when --> sharing[No linkage]
 ```
 
 Notice that the narrow scope does not shorten the object's lifetime. If `static int ticket{700};` appears inside `nextTicket`, when can code name `ticket`, how long does the object live, and can another source file declare the same object with `extern`?
@@ -58,23 +56,21 @@ Code can name `ticket` only from its declaration to the end of that function blo
 
 ### Question 2: read two calls over time
 
-This sequence diagram separates an automatic local created per call from one static local that survives both calls.
+This sequence diagram follows one function through two calls, separating an automatic local created per call from one static local that survives both calls.
 
 ```mermaid
 sequenceDiagram
     accTitle: Automatic and static locals across two calls
     accDescr: The first call initializes the static object and creates then destroys an automatic object. The second call reuses the static object but creates a new automatic object.
-    participant Main
+    participant Caller
     participant Function
-    Main->>Function: call 1
+    Caller->>Function: call 1
     activate Function
-    Note right of Function: static becomes 1
-    Note right of Function: automatic is 1
+    Function-->>Caller: fresh 1, static 1
     deactivate Function
-    Main->>Function: call 2
+    Caller->>Function: call 2
     activate Function
-    Note right of Function: static becomes 2
-    Note right of Function: automatic is 1
+    Function-->>Caller: fresh 1, static 2
     deactivate Function
 ```
 
@@ -89,18 +85,18 @@ It would report automatic value 1 and static value 3. A new automatic object is 
 
 ### Question 3: repair a link error
 
-This path shows two source files trying to own an ordinary externally linked definition with the same name.
+This path collects two source files that try to own an ordinary externally linked definition with the same name.
 
 ```mermaid
 flowchart TD
     accTitle: Two definitions collide at link time
     accDescr: First.cpp and second.cpp each define the same externally linked name. The linker finds both definitions and reports an error.
-    first[first.cpp definition] --> linker[Link same name]
-    second[second.cpp definition] --> linker
+    first[first.cpp owns] --> second[second.cpp owns]
+    second --> linker[Link same name]
     linker --> error[Two owners: error]
 ```
 
-Notice that the source files may compile separately; the collision appears when their compiled pieces are linked. How would you reorganize the declaration and definition so both files can use one `g_dispatchCount` object?
+The first arrow only collects the two definitions; it does not mean one source file runs before the other. The source files may compile separately, and the collision appears when their compiled pieces are linked. How would you reorganize the declaration and definition so both files can use one `g_dispatchCount` object?
 
 <details>
 <summary>Answer</summary>
