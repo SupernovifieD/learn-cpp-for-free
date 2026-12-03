@@ -12,12 +12,12 @@ This decision path classifies linkage for the ordinary names introduced so far.
 flowchart TD
     accTitle: A simplified linkage decision for names introduced in chapter 7
     accDescr: A block variable normally has no linkage. At namespace scope, static names and non-inline const names without extern have internal linkage, while the remaining ordinary names have external linkage.
-    start{Block variable?} -->|yes| none[No linkage]
-    start -->|no| staticName{Declared static?}
-    staticName -->|yes| internal[Internal linkage]
+    start{Block?} -->|yes| none[No linkage]
+    start -->|no| staticName{static?}
+    staticName -->|yes| internal[Internal]
     staticName -->|no| privateConst{Plain const?}
     privateConst -->|yes| internal
-    privateConst -->|no| external[External linkage]
+    privateConst -->|no| external[External]
 ```
 
 Notice that the path asks about the declaration's location and specifiers; it does not ask how long the object lives.
