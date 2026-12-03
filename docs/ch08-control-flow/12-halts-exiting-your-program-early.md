@@ -13,16 +13,15 @@ sequenceDiagram
     accTitle: Returning from main performs local and termination cleanup
     accDescr: Main destroys its automatic local objects, normal termination performs static cleanup and registered handlers, and the host receives an exit status.
     participant Main
-    participant Exit
-    participant Host
-    Main->>Main: local cleanup
-    Main->>+Exit: return becomes exit
-    Exit->>Exit: static cleanup
-    Exit->>Exit: atexit handlers
-    Exit->>-Host: send status
+    participant Term
+    Main->>Main: locals end
+    Main->>+Term: normal end
+    Term->>Term: statics end
+    Term->>Term: handlers run
+    Term->>-Term: status sent
 ```
 
-The first cleanup step belongs to returning from `main`. A direct `std::exit` call enters the Exit lifeline immediately and therefore does not destroy automatic local objects whose scopes it bypasses.
+`Term` labels the runtime's termination machinery. The first cleanup step belongs to returning from `main`; a direct `std::exit` call enters the Term lifeline immediately and therefore does not destroy automatic local objects whose scopes it bypasses.
 
 Abnormal termination deliberately omits those cleanup routes.
 
@@ -33,10 +32,9 @@ sequenceDiagram
     accTitle: Abort stops without destructors or registered handlers
     accDescr: Running code calls abort, which transfers abnormal termination directly to the host without the cleanup calls on the normal route.
     participant Code
-    participant Abort
-    participant Host
-    Code->>+Abort: unrecoverable state
-    Abort->>-Host: abnormal stop
+    participant Term
+    Code->>+Term: abort
+    Term->>-Term: stop
 ```
 
 There is no arrow to a destructor or registered handler. That missing work is why abort is reserved for a state in which normal continuation and normal cleanup cannot be trusted.
@@ -79,7 +77,7 @@ For a portable success-or-failure category, `<cstdlib>` also provides `EXIT_SUCC
 
 On a bash or zsh terminal, `$?` holds the most recent command's status:
 
-```console
+```text title="Terminal (bash or zsh)"
 $ ./exit
 Before exit
 Close log
@@ -90,7 +88,7 @@ $ echo $?
 
 PowerShell stores a native program's status in `$LASTEXITCODE`:
 
-```console
+```text title="Terminal (PowerShell)"
 PS> .\exit.exe
 Before exit
 Close log

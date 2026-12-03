@@ -12,12 +12,12 @@ This path adds both edges to the `for` cycle from lesson 8.10.
 flowchart TD
     accTitle: Break leaves a loop while continue starts its next cycle
     accDescr: After the loop body begins, break goes directly after the loop. Continue goes to the for loop step. Ordinary work also reaches the step, which returns to the test.
-    test{More passes?} -->|yes| body[Begin body]
+    test{More?} -->|yes| body[Begin body]
     test -->|no| after[After loop]
-    body --> stop{Stop all?}
-    stop -->|yes: break| after
-    stop -->|no| skip{Skip rest?}
-    skip -->|yes: continue| step[Run step]
+    body --> stop{Stop?}
+    stop -->|break| after
+    stop -->|no| skip{Skip?}
+    skip -->|continue| step[Run step]
     skip -->|no| rest[Finish body]
     rest --> step
     step --> test
@@ -124,7 +124,7 @@ These statements should make a path shorter to understand, not hide its normal w
 <details>
 <summary>Answer</summary>
 
-The continue edge goes to Run step, and the step then returns to More passes. Finish body is not visited.
+The continue edge goes to Run step, and the step then returns to the More? condition. Finish body is not visited.
 
 </details>
 
