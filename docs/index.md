@@ -21,6 +21,7 @@
 - [5. Constants and Strings](ch05-constants-and-strings/index.md): named constants, literals, numeral systems, and the types for text.
 - [6. Operators](ch06-operators/index.md): expression grouping, arithmetic, side effects, comparisons, and logical conditions.
 - [7. Scope, Duration, and Linkage](ch07-scope-duration-and-linkage/index.md): where names are visible, when objects exist, and which files share an entity.
+- [8. Control Flow](ch08-control-flow/index.md): branches, switches, loops, jumps, halts, and standard random-number generation.
 
 ## About
 

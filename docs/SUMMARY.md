@@ -108,3 +108,8 @@
   - [7.13 Using declarations and using directives](ch07-scope-duration-and-linkage/13-using-declarations-and-using-directives.md)
   - [7.14 Unnamed and inline namespaces](ch07-scope-duration-and-linkage/14-unnamed-and-inline-namespaces.md)
   - [7.x Chapter 7 summary and quiz](ch07-scope-duration-and-linkage/x-summary-and-quiz.md)
+- [8. Control Flow](ch08-control-flow/index.md)
+  - [8.1 Control flow introduction](ch08-control-flow/01-control-flow-introduction.md)
+  - [8.2 If statements and blocks](ch08-control-flow/02-if-statements-and-blocks.md)
+  - [8.3 Common if statement problems](ch08-control-flow/03-common-if-statement-problems.md)
+  - [8.4 Constexpr if statements](ch08-control-flow/04-constexpr-if-statements.md)
