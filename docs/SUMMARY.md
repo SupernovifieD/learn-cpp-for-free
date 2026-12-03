@@ -105,3 +105,5 @@
   - [7.10 Sharing global constants across multiple files (using inline variables)](ch07-scope-duration-and-linkage/10-sharing-global-constants-across-multiple-files-using-inline-variables.md)
   - [7.11 Static local variables](ch07-scope-duration-and-linkage/11-static-local-variables.md)
   - [7.12 Scope, duration, and linkage summary](ch07-scope-duration-and-linkage/12-scope-duration-and-linkage-summary.md)
+  - [7.13 Using declarations and using directives](ch07-scope-duration-and-linkage/13-using-declarations-and-using-directives.md)
+  - [7.14 Unnamed and inline namespaces](ch07-scope-duration-and-linkage/14-unnamed-and-inline-namespaces.md)

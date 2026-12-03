@@ -38,3 +38,5 @@ The arrows order the questions rather than making one answer cause another: a na
 - [7.10 Sharing global constants across multiple files (using inline variables)](10-sharing-global-constants-across-multiple-files-using-inline-variables.md): one shared compile-time constant from a guarded header.
 - [7.11 Static local variables](11-static-local-variables.md): block-scoped state that persists across function calls.
 - [7.12 Scope, duration, and linkage summary](12-scope-duration-and-linkage-summary.md): classify each declaration along three independent axes.
+- [7.13 Using declarations and using directives](13-using-declarations-and-using-directives.md): shorten selected names without losing control of lookup.
+- [7.14 Unnamed and inline namespaces](14-unnamed-and-inline-namespaces.md): file-private regions and an explicit default namespace version.
