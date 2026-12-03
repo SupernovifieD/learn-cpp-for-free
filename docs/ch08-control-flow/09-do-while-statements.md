@@ -6,27 +6,33 @@ A top-tested loop cannot put required first-pass work inside its body because th
 
 Both loop forms repeat according to a boolean condition. Their one decisive difference is which step the entry arrow reaches first.
 
-This paired path contrasts a `while` loop's top check with a `do while` loop's bottom check.
+This first path shows the top check that can reject every pass of a `while` loop.
 
 ```mermaid
 flowchart TD
-    accTitle: While tests before its body, whereas do while tests afterward
-    accDescr: The while route enters a condition and can leave before its body. The do while route enters its body, then tests whether to return to that body or leave.
-    subgraph top["while: test first"]
-        wstart([Start]) --> wtest{Condition?}
-        wtest -->|yes| wbody[Body]
-        wbody --> wtest
-        wtest -->|no| wafter([After])
-    end
-    subgraph bottom["do while: body first"]
-        dstart([Start]) --> dbody[Body]
-        dbody --> dtest{Condition?}
-        dtest -->|yes| dbody
-        dtest -->|no| dafter([After])
-    end
+    accTitle: A while loop tests before entering its body
+    accDescr: The while route enters its condition. True runs the body and returns to the condition, while false leaves without running the body.
+    wstart([Start]) --> wtest{Condition?}
+    wtest -->|yes| wbody[Body]
+    wbody --> wtest
+    wtest -->|no| wafter([After])
 ```
 
-The left route has a zero-pass exit, while the right route must visit Body before it can reach Condition. After that first pass, both forms use each test to decide between another pass and the exit.
+The false edge can reach After without visiting Body.
+
+This second path moves the same decision below the body for `do while`.
+
+```mermaid
+flowchart TD
+    accTitle: A do while loop enters its body before testing
+    accDescr: The do while route enters its body, then tests its condition. True returns to the body, while false leaves the loop.
+    dstart([Start]) --> dbody[Body]
+    dbody --> dtest{Condition?}
+    dtest -->|yes| dbody
+    dtest -->|no| dafter([After])
+```
+
+The second route must visit Body before it can reach Condition. After that first pass, both forms use each test to decide between another pass and the exit.
 
 The bottom-tested syntax is:
 
@@ -100,7 +106,7 @@ When reviewing either form, start at its entry arrow and ask whether the body is
 <details>
 <summary>Check your understanding</summary>
 
-**Question 1.** In the paired diagram, which route reaches After without visiting Body?
+**Question 1.** In the two path diagrams, which route reaches After without visiting Body?
 
 <details>
 <summary>Answer</summary>

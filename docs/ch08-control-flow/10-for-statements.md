@@ -84,7 +84,7 @@ Lesson 6.3 deferred an integer power function until loops were available. For a 
 
 This chart uses the checked results for powers of two from exponent 0 through 8.
 
-{{#chart bar ../../examples/ch08/10-powers.out x="Exponent" y="Power of two" caption="Integer powers produced by a for loop"}}
+{{#chart bar ../../examples/ch08/10-powers.out x="Exponent" y="Power of two" caption="Powers of two"}}
 
 The exponent-zero bar is 1 because zero multiplications leave the initial result unchanged. Each later bar doubles the preceding result, matching one more pass through `integerPower`.
 
