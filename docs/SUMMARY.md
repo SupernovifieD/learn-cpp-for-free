@@ -113,3 +113,6 @@
   - [8.2 If statements and blocks](ch08-control-flow/02-if-statements-and-blocks.md)
   - [8.3 Common if statement problems](ch08-control-flow/03-common-if-statement-problems.md)
   - [8.4 Constexpr if statements](ch08-control-flow/04-constexpr-if-statements.md)
+  - [8.5 Switch statement basics](ch08-control-flow/05-switch-statement-basics.md)
+  - [8.6 Switch fallthrough and scoping](ch08-control-flow/06-switch-fallthrough-and-scoping.md)
+  - [8.7 Goto statements](ch08-control-flow/07-goto-statements.md)

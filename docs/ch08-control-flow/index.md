@@ -31,3 +31,6 @@ The arrows give the chapter's reading order; a real program can combine these pa
 - [8.2 If statements and blocks](02-if-statements-and-blocks.md): making the one controlled statement hold a clear block of work.
 - [8.3 Common if statement problems](03-common-if-statement-problems.md): dangling `else`, empty bodies, mistaken assignment, and deep nesting.
 - [8.4 Constexpr if statements](04-constexpr-if-statements.md): choosing a branch while the program is compiled.
+- [8.5 Switch statement basics](05-switch-statement-basics.md): dispatching one integral value to an exact constant label.
+- [8.6 Switch fallthrough and scoping](06-switch-fallthrough-and-scoping.md): stopping, sharing, or deliberately continuing a case route.
+- [8.7 Goto statements](07-goto-statements.md): reading an unrestricted local jump and preferring structured paths.
