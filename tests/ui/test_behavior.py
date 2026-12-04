@@ -182,12 +182,18 @@ LESSON_2_12 = "ch02-functions-and-files/12-header-guards.html"
 LESSON_3_7 = "ch03-debugging/07-using-an-integrated-debugger-running-and-breakpoints.html"
 LESSON_4_7 = "ch04-fundamental-data-types/07-introduction-to-scientific-notation.html"
 LESSON_5_8 = "ch05-constants-and-strings/08-introduction-to-std-string-view.html"
+LESSON_6_8 = "ch06-operators/08-logical-operators.html"
+LESSON_7_5 = "ch07-scope-duration-and-linkage/05-variable-shadowing-name-hiding.html"
+LESSON_8_6 = "ch08-control-flow/06-switch-fallthrough-and-scoping.html"
 SEARCHES = [
     ("linker", LESSON_0_5),
     ("header guard", LESSON_2_12),
     ("breakpoint", LESSON_3_7),
     ("scientific notation", LESSON_4_7),
     ("string_view", LESSON_5_8),
+    ("short-circuit", LESSON_6_8),
+    ("shadowing", LESSON_7_5),
+    ("fallthrough", LESSON_8_6),
 ]
 
 
