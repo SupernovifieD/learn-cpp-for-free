@@ -90,7 +90,7 @@ The macro is replaced by text before the compiler sees the program. It has no ty
 > [!BEST-PRACTICE]
 > Give every value that has a meaning a name, with `const` when it can be set once. Use a plain literal only where the number is obvious, such as 0 and 1, and use a constant instead of an object-like macro.
 
-How to share one constant between several files is a topic for a later chapter, because it needs more of the language than you have met.
+[Lesson 7.10](../ch07-scope-duration-and-linkage/10-sharing-global-constants-across-multiple-files-using-inline-variables.md) shows how to share one constant between several files, after introducing the language features that make it safe.
 
 <details>
 <summary>Check your understanding</summary>

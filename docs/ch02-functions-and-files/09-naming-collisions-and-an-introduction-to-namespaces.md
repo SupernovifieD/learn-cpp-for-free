@@ -67,7 +67,7 @@ The Standard Library has thousands of names, and new versions of the language ad
 
 ## Your own namespaces
 
-You can also define namespaces of your own, so that the functions of one part of a program do not clash with those of another. That is how libraries protect their names. Defining your own namespaces is a topic for Chapter 7. For now, the important points are that the Standard Library lives in `std`, that `::` selects a name from a namespace, and that a using directive is better left out.
+You can also define namespaces of your own, so that the functions of one part of a program do not clash with those of another. That is how libraries protect their names. [Lesson 7.2](../ch07-scope-duration-and-linkage/02-user-defined-namespaces-and-the-scope-resolution-operator.md) defines namespaces of your own. For now, the important points are that the Standard Library lives in `std`, that `::` selects a name from a namespace, and that a using directive is better left out.
 
 <details>
 <summary>Check your understanding</summary>
@@ -108,7 +108,7 @@ A using directive makes every name of the Standard Library available without a p
 - The Standard Library puts its names in `std`, and your own top-level names are in the global namespace.
 - The scope resolution operator `::` selects a name from a namespace, as in `std::cout`.
 - A using directive makes all the names of a namespace visible without the prefix, which invites collisions, so the book writes `std::` instead.
-- Your own namespaces are introduced in Chapter 7.
+- [Lesson 7.2](../ch07-scope-duration-and-linkage/02-user-defined-namespaces-and-the-scope-resolution-operator.md) introduces your own namespaces.
 
 ## Further reading
 
