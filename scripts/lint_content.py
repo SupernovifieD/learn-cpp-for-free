@@ -15,12 +15,14 @@ Rules, each reported as  docs/page.md:LINE: message
   * every {{#include ...}} names a file that exists
   * links to other pages point at a listed page and, with a #fragment, at one of its headings
   * images have alt text; links to other sites use https
+  * every chapter 6+ lesson and chapter index has a visual, and a lesson's first visual precedes code
+  * every visual follows a prose lead-in; Mermaid fences contain no page-local init or entity codes
   * none of: TODO, TBD, FIXME, lorem, "coming soon"
   * no text left over from templates/lesson.md, templates/chapter-index.md or templates/summary-and-quiz.md
     (their instructions and placeholders)
   * callouts use only the documented kinds, and tabs are well formed and use only the documented label sets
-  * every file in examples/ is used by at least one page (.in and .err files belong to the program next to
-    them, a .cpp file or a project folder; a .gdb-expect file to the .gdb walkthrough next to it), so every
+  * every file in examples/ is used by at least one page (.in, .err, .status and .match files belong to the
+    program next to them; a .gdb-expect file to the .gdb walkthrough next to it), so every
     .cpp and .h file of a project, and every .gdb file, needs its own include
 
 Fenced code and `inline code` are never checked for HTML, links or forbidden words, because the book
@@ -37,7 +39,22 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-from mdbook_cppbook import CALLOUT, CUSTOM_CALLOUTS, FENCE, NATIVE_CALLOUTS, TAB_OPEN, TABS_CLOSE, TABS_OPEN, TITLED_INFO, SyntaxProblem, convert
+from mdbook_cppbook import (
+    CALLOUT,
+    CUSTOM_CALLOUTS,
+    FENCE,
+    NATIVE_CALLOUTS,
+    TAB_OPEN,
+    TABS_CLOSE,
+    TABS_OPEN,
+    TITLED_INFO,
+    VISUAL_DIRECTIVE,
+    SyntaxProblem,
+    checked_data_file,
+    convert,
+    parse_visual_directive,
+    program_files_for_data,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 DOCS = REPO / "docs"
@@ -47,7 +64,7 @@ MAX_INLINE_CODE_LINES = 5
 FLAGS_EXAMPLE = "examples/flags-gcc-clang.txt"
 FLAGS_LESSON = "ch00-getting-started/11-warning-and-error-levels.md"
 # Companion files that no page includes: the file belongs to the program next to it. Suffix -> what it holds.
-BELONGS_TO_PROGRAM = {".in": "input", ".err": "standard error"}
+BELONGS_TO_PROGRAM = {".in": "input", ".err": "standard error", ".status": "exit status", ".match": "output pattern"}
 EXPECT_SUFFIX = ".gdb-expect"  # belongs to an X.gdb walkthrough, not to a program: X.gdb itself must be included by a page
 
 CALLOUT_KINDS = NATIVE_CALLOUTS | set(CUSTOM_CALLOUTS)
@@ -63,6 +80,12 @@ TEMPLATE_LEFTOVERS = [
     "First main point.",
     "# 1. Chapter title",
     "Explain the first big idea of the chapter",
+    "The diagram shows how the lesson's starting idea leads to its main result",
+    "Starting idea reaches its result",
+    "Notice the one relationship that the rest of the lesson will explain",
+    "The concept map shows how the chapter's starting idea leads to its main skill",
+    "The chapter's main ideas",
+    "Notice how each lesson will add one connection to the chapter's central idea",
     # templates/summary-and-quiz.md
     "# N.x Chapter N summary and quiz",
     "what this page recaps",
@@ -91,6 +114,11 @@ LINK = re.compile(r"(?<!!)\[[^\]]*\]\(\s*([^)\s]+)[^)]*\)")
 INSECURE_LINK = re.compile(r"(\]\(\s*|<)http://")
 INCLUDE = re.compile(r"\{\{#include\s+([^}\s]+)\s*\}\}")
 ANY_CALLOUT = re.compile(r"^>\s*\[!(?P<kind>[^\]]*)\]")
+CHAPTER_FOLDER = re.compile(r"^ch(?P<number>\d{2})-")
+LESSON_FILE = re.compile(r"^\d{2}-.*\.md$")
+MERMAID_INIT = re.compile(r"%%\{\s*init\b", re.IGNORECASE)
+MERMAID_ENTITY = re.compile(r"&?#(?:\d+|x[0-9A-Fa-f]+);")
+LIST_ITEM = re.compile(r"^\s*(?:[-+*]|\d+[.)])\s+")
 
 
 @dataclass
@@ -134,6 +162,22 @@ def strip_inline_code(line: str) -> str:
     return INLINE_CODE.sub("", line)
 
 
+def is_plain_visual_sentence(line: str) -> bool:
+    """Whether a visual's lead-in line is prose rather than Markdown structure."""
+    stripped = line.strip()
+    if not stripped or not stripped.endswith((".", "?", "!", ":")):
+        return False
+    if (
+        HEADING.match(stripped)
+        or LIST_ITEM.match(stripped)
+        or FENCE.match(stripped)
+        or stripped.startswith((">", "<", "|", "{{#", "![", "<!--", "-->"))
+        or stripped in {"---", "***", "___"}
+    ):
+        return False
+    return True
+
+
 @dataclass
 class Page:
     problems: list[Problem]
@@ -161,7 +205,7 @@ def lint_page(path: Path, label: str | None, book_title: str, final: bool) -> Pa
             add(text.count("\n", 0, position) + 1, f"text from the lesson or chapter template is still here ('{leftover}'): replace the placeholders and delete the template's comments.")
 
     try:
-        convert(text)
+        convert(text, expand_visuals=False)
     except SyntaxProblem as problem:
         add(problem.line, str(problem))
 
@@ -172,6 +216,15 @@ def lint_page(path: Path, label: str | None, book_title: str, final: bool) -> Pa
     fence_char, fence_len, fence_info, fence_start, fence_body = "", 0, "", 0, []
     in_comment = False
     tab_labels: set[str] = set()
+    data_visuals: list[tuple[int, str, tuple[Path, ...]]] = []
+    visual_lines: list[int] = []
+    code_lines: list[int] = []
+
+    def note_visual(number: int) -> None:
+        visual_lines.append(number)
+        previous = next((candidate for candidate in reversed(lines[: number - 1]) if candidate.strip()), "")
+        if not is_plain_visual_sentence(previous):
+            add(number, "put a plain prose sentence immediately before this visual that explains what it shows.")
 
     def note_includes(number: int, line: str) -> None:
         for match in INCLUDE.finditer(line):
@@ -188,6 +241,16 @@ def lint_page(path: Path, label: str | None, book_title: str, final: bool) -> Pa
                 in_fence = False
                 language = fence_info.split()[0].lower() if fence_info.split() else ""
                 body = list(fence_body)
+                if language == "mermaid":
+                    for offset, content in enumerate(fence_body, start=1):
+                        if MERMAID_INIT.search(content):
+                            add(fence_start + offset, "remove the %%{init}%% directive; Mermaid configuration belongs in theme/mermaid-init.js.")
+                        entity = MERMAID_ENTITY.search(content)
+                        if entity:
+                            add(
+                                fence_start + offset,
+                                f"Mermaid label contains HTML entity code {entity.group(0)!r}; use a phrase or a backslash escape instead.",
+                            )
                 while body and not body[0].strip():
                     body.pop(0)
                 while body and not body[-1].strip():
@@ -203,6 +266,11 @@ def lint_page(path: Path, label: str | None, book_title: str, final: bool) -> Pa
             continue
         if fence:
             in_fence, fence_char, fence_len, fence_info, fence_start, fence_body = True, fence.group(2)[0], len(fence.group(2)), fence.group(3), number, []
+            language = fence_info.split()[0].lower() if fence_info.split() else ""
+            if language == "mermaid":
+                note_visual(number)
+            elif language in {"cpp", "c++", "cxx"}:
+                code_lines.append(number)
             if not fence_info:
                 add(number, "a code fence needs a language, such as ```cpp, ```bash or ```text.")
             elif not re.fullmatch(r"[\w+-]+", fence_info) and not TITLED_INFO.match(fence_info):
@@ -225,6 +293,21 @@ def lint_page(path: Path, label: str | None, book_title: str, final: bool) -> Pa
                 add(number, f"forbidden word '{FORBIDDEN_WORDS.search(comment_text).group(0)}' (also not allowed in comments).")
 
         note_includes(number, line)
+
+        if VISUAL_DIRECTIVE.search(line):
+            note_visual(number)
+            try:
+                visual = parse_visual_directive(line, number)
+                if visual:
+                    data_file = checked_data_file(visual, path, REPO, number)
+                    included.add(data_file.relative_to(REPO).as_posix())
+                    data_visuals.append((number, type(visual).__name__.removesuffix("Spec").lower(), program_files_for_data(data_file)))
+            except SyntaxProblem as problem:
+                add(problem.line, str(problem))
+
+        for include in INCLUDE.finditer(line):
+            if Path(include.group(1).split(":")[0]).suffix in {".cpp", ".h"}:
+                code_lines.append(number)
 
         heading = HEADING.match(line)
         if heading:
@@ -272,6 +355,24 @@ def lint_page(path: Path, label: str | None, book_title: str, final: bool) -> Pa
     if in_fence:
         add(fence_start, "a code fence is never closed.")
 
+    for number, kind, program_files in data_visuals:
+        missing = [program for program in program_files if program.relative_to(REPO).as_posix() not in included]
+        if missing:
+            names = ", ".join(program.name for program in missing)
+            add(
+                number,
+                f"the program behind this {kind} must be included on the same page; add an include for {names} "
+                "(the program may be inside <details>).",
+            )
+
+    chapter = CHAPTER_FOLDER.match(path.parent.name)
+    concept_first_page = path.name == "index.md" or bool(LESSON_FILE.match(path.name))
+    if chapter and int(chapter["number"]) >= 6 and concept_first_page:
+        if not visual_lines:
+            add(1, "chapter 6 and later lessons and chapter indexes need at least one Mermaid diagram, chart or generated data table.")
+        elif LESSON_FILE.match(path.name) and code_lines and min(code_lines) < min(visual_lines):
+            add(min(code_lines), "the first visual in a chapter 6 or later lesson must come before its first C++ code block or source include.")
+
     # headings
     h1s = [h for h in headings if h[1] == 1]
     if len(h1s) != 1:
@@ -318,8 +419,10 @@ def lint_examples_used(included_by_page: dict[str, set[str]], final: bool) -> li
                 problems.append(Problem(rel, 0, f"walkthrough expectations file has no {file.name[: -len(EXPECT_SUFFIX)]}.gdb next to it (the debugger commands whose output it checks)."))
             continue
         if file.suffix in BELONGS_TO_PROGRAM:
-            # The typed lines (X.in) and the standard error text (X.err) of a program are never shown on a page
-            # of their own: they belong to X.cpp or to the project folder X/ next to them.
+            # These checked companions are never shown on a page.
+            if file.suffix == ".match" and rel in used:
+                problems.append(Problem(rel, 0, "output pattern files are checker input, not book content; remove the .match include and include its .example file instead."))
+            # They belong to X.cpp or to the project folder X/ next to them.
             if not file.with_suffix(".cpp").exists() and not file.with_suffix("").is_dir():
                 problems.append(
                     Problem(rel, 0, f"{BELONGS_TO_PROGRAM[file.suffix]} file has no program next to it (expected a .cpp file or a project folder with the same name).")

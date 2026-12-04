@@ -1,0 +1,8 @@
+4 < 6: true
+4 > 6: false
+4 <= 4: true
+6 >= 4: true
+4 == 6: false
+4 != 6: true
+0.1 + 0.2 == 0.3: false
+2.0 == 2: true

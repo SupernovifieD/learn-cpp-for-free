@@ -69,7 +69,7 @@ The definition and the use are then next to each other, so a reader sees at once
 > [!BEST-PRACTICE]
 > Define each local variable as close as possible to its first use, and give it its value in the same statement.
 
-A related problem is giving a variable the same name as another variable that is already visible at that point. That is called shadowing, and it is a common source of confusing bugs. The options of lesson 0.11 reject it, and Chapter 7 explains it in detail. The examples in this book avoid it, and so should your programs.
+A related problem is giving a variable the same name as another variable that is already visible at that point. That is called shadowing, and it is a common source of confusing bugs. The options of lesson 0.11 reject it, and [lesson 7.5](../ch07-scope-duration-and-linkage/05-variable-shadowing-name-hiding.md) explains it in detail. The examples in this book avoid it, and so should your programs.
 
 <details>
 <summary>Check your understanding</summary>

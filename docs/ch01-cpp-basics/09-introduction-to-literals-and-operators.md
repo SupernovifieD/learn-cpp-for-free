@@ -25,7 +25,7 @@ Operators are grouped by how many operands they take:
 
 - A **unary** operator takes one operand. The minus sign in `-reserved` is a unary operator that gives the opposite of a number.
 - A **binary** operator takes two operands, as `+` does in `3 + 4`. Most operators are binary.
-- A **ternary** operator takes three operands. C++ has only one, the conditional operator, which Chapter 6 covers.
+- A **ternary** operator takes three operands. C++ has only one, the [conditional operator](../ch06-operators/06-the-conditional-operator.md).
 
 The minus sign shows that the same symbol can be a different operator in different places: in `-reserved` it is unary, and in `seats - reserved` it is binary. That is also why `-3` is not a literal: it is the unary minus applied to the literal `3`.
 
@@ -42,7 +42,7 @@ For whole numbers, C++ has the operators that you know from school:
 
 The last row needs an explanation. When both operands of `/` are whole numbers, the division is done on whole numbers, and the fraction is thrown away:
 
-`7 / 2` is 3, not 3.5. The result is cut off toward zero, so `-7 / 2` is -3. Chapter 6 comes back to division and to what to do when you need the fraction. Dividing a whole number by zero is undefined behavior, which lesson 1.6 described, so never do it.
+`7 / 2` is 3, not 3.5. The result is cut off toward zero, so `-7 / 2` is -3. [Lesson 6.2](../ch06-operators/02-arithmetic-operators.md) comes back to division and how to get a fraction, and [lesson 6.3](../ch06-operators/03-remainder-and-exponentiation.md) uses what integer division leaves over. Dividing a whole number by zero is undefined behavior, which lesson 1.6 described, so never do it.
 
 This program uses all of the operators, and prints the results:
 
@@ -71,7 +71,7 @@ To change the order, use parentheses. The expression `(2 + 3) * 4` is 20, becaus
 > [!BEST-PRACTICE]
 > Use parentheses whenever the order of operations is not obvious to a reader, even if the precedence rules would give the right answer. They cost nothing, and they save the next reader from looking the rules up.
 
-Chapter 6 lists the precedence of all the operators. For now, the rule for arithmetic is enough.
+[Lesson 6.1](../ch06-operators/01-operator-precedence-and-associativity.md) organizes the operators by precedence. For now, the rule for arithmetic is enough.
 
 <details>
 <summary>Check your understanding</summary>
