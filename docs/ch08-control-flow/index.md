@@ -42,3 +42,4 @@ The arrows give the chapter's reading order; a real program can combine these pa
 - [8.13 Introduction to random number generation](13-introduction-to-random-number-generation.md): treating a pseudo-random generator as a deterministic state machine selected by a seed.
 - [8.14 Generating random numbers using Mersenne Twister](14-generating-random-numbers-using-mersenne-twister.md): separating seed material, a standard engine, and an integer distribution.
 - [8.15 Global random numbers (Random.h)](15-global-random-numbers-random-h.md): sharing one continuing inline engine across a multi-file program.
+- [8.x Chapter 8 summary and quiz](x-summary-and-quiz.md): tracing control paths and applying branches, loops, transfers, and random state in checked programs.

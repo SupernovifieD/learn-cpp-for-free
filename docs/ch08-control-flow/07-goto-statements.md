@@ -11,8 +11,8 @@ This layout contrasts a tangled set of jumps with structured regions.
 ```mermaid
 block-beta
     columns 2
-    tangled["goto:<br/>distant arrows"]
-    structured["Structured:<br/>nested paths"]
+    tangled["goto:<br/>jumps"]
+    structured["Structured:<br/>paths"]
 ```
 
 The structured side gives each arrow an enclosing construct; the `goto` side requires readers to find and remember labels separately.
@@ -39,11 +39,10 @@ This path matches the program's names and its selected route.
 ```mermaid
 flowchart TD
     accTitle: A forward goto skips to a label in the same function
-    accDescr: A true labelReady condition reaches goto printResult, skips the preparation message, and resumes at the printResult label before printing Label ready.
+    accDescr: A true labelReady condition reaches goto printResult, skips the Preparing label statement, and resumes at printResult before printing Label ready.
     ready{labelReady?} -->|yes| jump[goto printResult]
-    ready -->|no| prepare[Preparing label]
-    jump --> label[printResult label]
-    prepare --> label
+    jump --> skipped[Skip Preparing label]
+    skipped --> label[printResult]
     label --> output[Label ready]
 ```
 
