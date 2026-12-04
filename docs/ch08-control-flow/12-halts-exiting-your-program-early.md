@@ -44,7 +44,7 @@ The standard paths differ in three practical ways.
 | Halt path | Cleanup performed | Status reported |
 |---|---|---|
 | Return from `main` | Automatic scope exit, then normal termination cleanup | Returned value, or success at the end |
-| `std::exit(status)` | Static/thread cleanup and `atexit`; not bypassed automatic locals | Supplied status |
+| `std::exit(status)` | Static/thread cleanup and `atexit`; active automatic locals are skipped | Supplied status |
 | `std::abort()` | No destructors and no `atexit` handlers | Abnormal termination |
 
 The table separates “normal” from “successful.” `std::exit(3)` is normal termination because it performs the normal cleanup sequence, even though status 3 reports failure to the host.
