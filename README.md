@@ -4,7 +4,9 @@ A free, open-source book for learning modern C++ from first principles. It is bu
 
 **Read it online: <https://supernovified.github.io/learn-cpp-for-free/>**
 
-The book grows chapter by chapter. It now has a home page, a page that explains the conventions used in the book, and six chapters: **Chapter 0 (Introduction / Getting Started)** with 13 lessons, **Chapter 1 (C++ Basics)** with 11 lessons, **Chapter 2 (C++ Basics: Functions and Files)** with 13 lessons, **Chapter 3 (Debugging C++ Programs)** with 10 lessons, **Chapter 4 (Fundamental Data Types)** with 12 lessons, and **Chapter 5 (Constants and Strings)** with 9 lessons. Chapters 1 to 5 each end with a summary and a quiz. Every complete program in the book is compiled with GCC and Clang, using C++20 and strict warnings, and run again under AddressSanitizer and UBSan, and its output is checked automatically.
+The book grows chapter by chapter. It now has a home page, a page that explains the conventions used in the book, and nine chapters: **Chapter 0 (Introduction / Getting Started)** with 13 lessons, **Chapter 1 (C++ Basics)** with 11 lessons, **Chapter 2 (C++ Basics: Functions and Files)** with 13 lessons, **Chapter 3 (Debugging C++ Programs)** with 10 lessons, **Chapter 4 (Fundamental Data Types)** with 12 lessons, **Chapter 5 (Constants and Strings)** with 9 lessons, **Chapter 6 (Operators)** with 8 lessons, **Chapter 7 (Scope, Duration, and Linkage)** with 14 lessons, and **Chapter 8 (Control Flow)** with 15 lessons. Chapters 1 to 8 each end with a summary and a quiz. Every complete program in the book is compiled with GCC and Clang, using C++20 and strict warnings, and run again under AddressSanitizer and UBSan, and its output is checked automatically.
+
+Lessons introduce the idea before the syntax. Expression trees, nested scope boxes, lifetime and call diagrams, control-flow paths, state machines, charts, and data tables make structure, space, time, paths, and quantities visible. Charts and data tables are generated from the real output of checked programs rather than copied by hand.
 
 ## Quick start
 
@@ -41,7 +43,7 @@ A GitHub Actions workflow repeats these checks for every push and pull request. 
 
 ## Technology
 
-The book is built with mdBook 0.5.4 and mdbook-mermaid 0.17.1 (pinned in `scripts/install_tools.py`). A small Python script, `scripts/mdbook_cppbook.py`, adds file-name labels, a few callout kinds and tabs. Python is also used for the checks and the browser tests, but not by mdBook itself.
+The book is built with mdBook 0.5.4 and mdbook-mermaid 0.17.1 (pinned in `scripts/install_tools.py`). A small Python script, `scripts/mdbook_cppbook.py`, adds file-name labels, a few callout kinds, tabs, and charts and tables backed by checked output. Python is also used for the checks and the browser tests, but not by mdBook itself.
 
 ## License
 

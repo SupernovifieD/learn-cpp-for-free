@@ -28,6 +28,36 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Chapter 5, "Constants and Strings": 9 lessons on `const`, literals, numeral
   systems, the as-if rule, constant expressions, `constexpr`, `std::string` and
   `std::string_view`, and a summary and quiz page.
+- Chapter 6, "Operators": 8 concept-first lessons on grouping expressions,
+  arithmetic, remainder and exponentiation, side effects, the comma and
+  conditional operators, comparisons and logical operators, and a summary and
+  quiz page.
+- Chapter 7, "Scope, Duration, and Linkage": 14 concept-first lessons on blocks,
+  namespaces, local and global variables, shadowing, linkage, inline and static
+  declarations, shared constants and namespace tools, and a summary and quiz
+  page.
+- Chapter 8, "Control Flow": 15 concept-first lessons on branches, `switch`,
+  `goto`, loops, `break`, `continue`, program halts and random-number generation,
+  including an original multi-file `Random.h`, and a summary and quiz page.
+- A visual standard that uses expression trees, nested scope boxes, lifetime and
+  call diagrams, state machines, control-flow paths, charts and data tables to
+  teach an idea before its syntax. Mermaid presets keep the allowed diagram kinds
+  legible at phone and desktop widths in light and dark themes.
+- `{{#chart}}` and `{{#table}}` directives generate visuals from a checked
+  program's `.out`, `.err` or `.example` companion, including an accessible data
+  table for every chart. The linter requires the producing program on the same
+  page and counts its data companion as used.
+- Concept-first lint rules require a visual on every lesson and chapter index
+  from Chapter 6 onward, place the first visual before code, require prose around
+  every visual, and reject per-page Mermaid settings and entity codes.
+- Browser checks reject Mermaid placeholder text, labels outside an SVG, text
+  smaller than 12 pixels at phone width, and chart marks with less than 3:1
+  contrast.
+- `X.status` companions check a program's expected exit status or `abort` result
+  during normal and sanitizer runs.
+- `X.match` and `X.example` companions check platform- or run-varying output with
+  one full-line regular expression per line while publishing one real example
+  console view.
 - Example programs that write to the error stream. `X.err` holds exactly what a
   program writes to standard error, and `X.out` or `X.session` shows the console
   view, with both streams in the order in which the program wrote them.
@@ -39,8 +69,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - `make test-ui UI_ONLY=<text>` runs only the browser tests whose id contains
   the text, for drafting. `make check` refuses it, and CI never sets it.
 - A browser test that fails a Mermaid diagram that renders as "Unsupported
-  markdown", and search tests for "breakpoint", "scientific notation" and
-  "string_view".
+  markdown", and search tests for "breakpoint", "scientific notation",
+  "string_view", "short-circuit", "shadowing" and "fallthrough".
 - Example programs of several files. A program in `examples/` is a file or a
   folder with `.cpp` and `.h` files that are built together, and headers are
   checked for length and formatting like the sources.
@@ -65,6 +95,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   widths.
 - Forward references in Chapter 0 link to the lessons that explain them.
 - Forward references in Chapters 0 to 2 link to the lessons of Chapters 3 to 5 that explain them.
+- Forward references in Chapters 0 to 5 link to the lessons of Chapters 6 to 8
+  that now explain them.
+- The strict GCC and Clang options include `-Wimplicit-fallthrough`, so an
+  unmarked path into the next `switch` case fails consistently on both compilers.
+- The lesson and chapter templates start with the problem and a visual before
+  syntax, and the contributor guide documents the visual catalog, checked-data
+  directives, naming rules and Chapter 6 to 8 teaching toolbox.
+
+### Removed
+
+- CI no longer captures or uploads screenshots when a browser test fails. The
+  local screenshot command remains available for deliberate visual inspection.
 
 ### Fixed
 
